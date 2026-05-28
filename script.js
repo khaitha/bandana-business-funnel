@@ -28,4 +28,13 @@
   if (fallback && gumroadUrl) {
     fallback.textContent = "Secure checkout opens through Gumroad.";
   }
+
+  document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    img.addEventListener("error", () => {
+      const fallbackSrc = img.getAttribute("data-fallback");
+      if (fallbackSrc && img.getAttribute("src") !== fallbackSrc) {
+        img.setAttribute("src", fallbackSrc);
+      }
+    });
+  });
 })();
